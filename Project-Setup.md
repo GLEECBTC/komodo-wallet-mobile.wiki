@@ -1,39 +1,324 @@
-### Install Flutter
-https://flutter.dev/docs/get-started/install
+# Android builds from scratch
 
-### Pin Flutter version to project current (1.22.4)
-```
-cd %FLUTTER_DIR%
-git checkout tags/1.22.4
-```
+## Linux (Ubuntu)
 
-### Clone project source files
-```
-cd %PROJECTS_DIR%
-git clone git@github.com:KomodoPlatform/AtomicDEX-mobile.git
-```
+- [Install Android Studio](https://developer.android.com/studio)
 
-### Initialize Flutter project
-```
-cd %PROJECTS_DIR%/AtomicDEX-mobile
-flutter create .
+- launch Android Studio, accept all licenses, proceed with standard components installation
+
+- install git
+
+```bash
+sudo apt-get update
+sudo apt-get install git-all
+git version
 ```
 
-### Download coins_init_mm2.json file
+Don't forget to configure [git user credentials](https://docs.github.com/en/get-started/getting-started-with-git/setting-your-username-in-git)
+
+- Install Android Studio cli
+
+```bash
+sudo apt update
+sudo apt install adb android-sdk
 ```
-sh fetch_coins.sh
+
+- clone flutter from official repo
+
+Official [instructions](https://docs.flutter.dev/get-started/install/linux)
+
+```bash
+git clone https://github.com/flutter/flutter.git $HOME/flutter
 ```
 
-### Download mm2 libs
-The app requires `libmm2.a` library for different platforms and architectures. Latest versions of compiled, ready to use library files can be found here:
-https://gitlab.com/KomodoPlatform/supernet
+- make sure you've got flutter binary in your PATH (AE: `export PATH="$PATH:$HOME/flutter/bin"`)
 
-Download all required versions, unzip, and place each `libmm2.a` file into proper folder
+- set flutter to 2.8.1 version
 
- - 'macos-universal' version in `/ios/`
- - 'android-aarch64' version in `/android/app/src/main/cpp/libs/arm64-v8a/`
- - 'android-armv7' version in `/android/app/src/main/cpp/libs/armeabi-v7a/`
+```bash
+cd ~/flutter
+git fetch
+git checkout tags/2.8.1
+```
 
- ### Build and run
+- clone mobile repo to the directory with lowercase/underscore name
 
- coming soon...
+```bash
+git clone https://github.com/KomodoPlatform/AtomicDEX-mobile.git $HOME/atomicdex_mobile
+```
+
+- open $HOME/atomicdex_mobile/android in Android Studio, allow Studio to download correct versions of gradle, java, sdks, etc
+
+- install Flutter and Dart plugins for Android Studio
+
+- in terminal run flutter doctor
+
+```bash
+flutter --version
+flutter doctor
+# Likely you'll need to accept Android Licenses again
+flutter doctor --android-licenses
+```
+
+- create folders to place api library into:
+
+```bash
+mkdir -p ~/atomicdex_mobile/android/app/src/main/cpp/libs/arm64-v8a
+mkdir -p ~/atomicdex_mobile/android/app/src/main/cpp/libs/armeabi-v7a
+```
+
+- download required api libraries and extract libmm2.a into respective folders
+
+Builds are available in AtomicDEX-API CI releases
+
+- build application
+
+```bash
+cd ~/atomicdex_mobile
+flutter create . --org com.komodoplatform.atomicdex
+./fetch_coins.sh
+flutter build apk  # include build params here, debug build is done by default
+```
+
+Apks can be installed later with adb
+
+- alternatively connect Android device to your PC via USB and start app directly on it:
+
+```bash
+cd ~/atomicdex_mobile
+flutter create . --org com.komodoplatform.atomicdex
+./fetch_coins.sh
+flutter run  # include build params here
+```
+
+## Windows
+
+- download and install [Android Studio](https://developer.android.com/studio) and Android cli tools
+
+- launch Android Studio, accept all licenses, proceed with standard components installation
+
+- download and install [git](https://gitforwindows.org/)
+
+- clone flutter from official repo or get one [here](https://docs.flutter.dev/get-started/install/windows)
+
+- make sure you've got flutter binary in your PATH (Drive:\path\to\flutter\bin)
+
+- set flutter to 2.8.1 version
+
+```powershell
+cd Drive:\path\to\my\flutter
+git fetch
+git checkout tags/2.8.1
+```
+
+- clone mobile repo
+
+```powershell
+git clone https://github.com/KomodoPlatform/AtomicDEX-mobile.git
+```
+
+- open Drive:\path\to\AtomicDEX-mobile\android in Android Studio, allow Studio to download correct versions of gradle, java, sdks, etc
+
+- install Flutter and Dart plugins for Android Studio
+
+- in terminal run flutter doctor
+
+```powershell
+flutter --version
+flutter doctor
+# Likely you'll need to accept Android Licenses again
+flutter doctor --android-licenses
+```
+
+- create folders to place api library into:
+
+```powershell
+mkdir -p Drive:\path\to\AtomicDEX-mobile\android\app\src\main\cpp\libs\arm64-v8a
+mkdir -p Drive:\path\to\AtomicDEX-mobile\android\app\src\main\cpp\libs\armeabi-v7a
+```
+
+- download required api libraries and extract libmm2.a into respective folders
+
+Builds are available in AtomicDEX-API CI releases
+
+- build application
+
+```powershell
+cd Drive:\path\to\AtomicDEX-mobile
+.\fetch_coins.ps1
+flutter build apk  # include build params here, debug build is done by default
+```
+
+Apks can be installed later with adb
+
+- alternatively connect Android device to your PC via USB and start app directly on it:
+
+```powershell
+cd Drive:\path\to\AtomicDEX-mobile
+.\fetch_coins.ps1
+flutter run
+```
+
+## MacOS
+
+- Install latest Xcode from AppStore or from [apple dev](https://developer.apple.com/xcode/resources/)
+
+- Install Xcode command line tools:
+
+```zsh
+sudo xcode-select --install
+sudo xcodebuild -license # accept Xcode licenses
+```
+
+- [Install Android Studio](https://developer.android.com/studio)
+
+- launch Android Studio, accept all licenses, proceed with standard components installation
+
+- If you don't have hombrew installed get one [here](https://brew.sh/)
+
+- install git
+
+```zsh
+brew install git
+git version
+```
+
+Don't forget to configure [git user credentials](https://docs.github.com/en/get-started/getting-started-with-git/setting-your-username-in-git)
+
+- Install Android Studio cli
+
+```zsh
+brew install --cask android-sdk
+```
+
+- clone flutter from official repo
+
+Official [instructions](https://docs.flutter.dev/get-started/install/macos)
+
+```zsh
+git clone https://github.com/flutter/flutter.git $HOME/flutter
+```
+
+- make sure you've got flutter binary in your PATH (AE: `export PATH="$PATH:$HOME/flutter/bin"`)
+
+- set flutter to 2.8.1 version
+
+```zsh
+cd ~/flutter
+git fetch
+git checkout tags/2.8.1
+```
+
+- clone mobile repo
+
+```zsh
+git clone https://github.com/KomodoPlatform/AtomicDEX-mobile.git
+```
+
+- open $HOME/AtomicDEX-mobile/android in Android Studio, allow Studio to download correct versions of gradle, java, sdks, etc
+
+- install Flutter and Dart plugins for Android Studio
+
+- in terminal run flutter doctor
+
+```zsh
+flutter --version
+flutter doctor
+# Likely you'll need to accept Android Licenses again
+flutter doctor --android-licenses
+```
+
+- create folders to place api library into:
+
+```zsh
+mkdir -p ~/AtomicDEX-mobile/android/app/src/main/cpp/libs/arm64-v8a
+mkdir -p ~/AtomicDEX-mobile/android/app/src/main/cpp/libs/armeabi-v7a
+```
+
+- download required api libraries and extract libmm2.a into respective folders
+
+Builds are available in AtomicDEX-API CI releases
+
+- build application
+
+```zsh
+cd ~/AtomicDEX-mobile
+./fetch_coins.sh
+flutter build apk  # include build params here, debug build is done by default
+```
+
+Apks can be installed later with adb
+
+- alternatively connect Android device to your PC via USB and start app directly on it:
+
+```zsh
+cd ~/AtomicDEX-mobile
+./fetch_coins.sh
+flutter run  # include build params here
+```
+
+## Additional info and possible build issues:
+
+Check `flutter doctor` command, in most cases it will point you to the thing gone wrong and possible solutions.
+Trying to build application directly in Android Studio may also detect your issues and/or versions incompatibilities.
+
+- run app on device connected to PC via USB:
+
+```
+flutter run # --release/--prodile, --debug is default if no build type flag is passed
+```
+
+- confirm device is connected and recognised by the system
+
+```
+flutter devices
+```
+
+- if error: `adb server version (41) doesn't match this client (39); killing...`
+
+Make sure android studio is not running, and start `adb` from CLI
+
+- install APK over wifi
+
+```
+adb tcpip 5555                # Restarts in TCP mode port: 5555
+adb connect 192.168.0.108:5555      # Connects adb to phone
+adb install -r ./build/app/outputs/flutter-apk/app-release.apk
+```
+
+- make sure you have Android cli tools on PATH and available from terminal
+
+For example, try to run android debug bridge
+
+```
+adb device
+```
+
+If you don't want to manage SDK/cli tools manually, in Android Stuido go `Settings -> Apperance & Behaviour -> System Settings -> Android SDK -> SDK Tools` and make sure command line tools (latest) are installed, you will need to reload Studio after and possibly reboot on Windows
+
+- your system may not recognize java installed with Android Studio, in this case you will need to install one manually, version 9+
+
+https://www.oracle.com/java/technologies/javase/jdk11-archive-downloads.html
+
+Requires oracle account for downloads. You may have to reboot your PC(for WIndows) after installation, after reboot make sure you have correct JAVA_HOME Env var.
+
+- Linux additional adb debugging info:
+
+If error: adb server version (41) doesn't match this client (39); killing...
+
+It's likely a mismatch between system apt adb and studio adb. Search system for other versions of adb, and set the symlink to use the correct one. 
+```bash
+ls -la $(which adb)
+
+lrwxrwxrwx 1 root root 43 Nov 2 16:47 /usr/bin/adb -> /home/smk762/Android/Sdk/platform-tools/adb
+```
+
+For udev rules, refer to https://github.com/M0Rf30/android-udev-rules
+
+You might need to put something like `SUBSYSTEM=="usb", ATTR{idVendor}=="04e8", ATTR{idProduct}=="6864", MODE="0666", GROUP="plugdev", SYMLINK+="android_adb", OWNER="smk762" into **/etc/udev/rules.d/51-android.rules`
+
+Run `sudo service udev restart` so rules take effect. You might also need to start adb with sudo.
+
+# iOS builds from scratch
+
+## WIP
