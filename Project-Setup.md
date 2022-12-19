@@ -321,4 +321,106 @@ Run `sudo service udev restart` so rules take effect. You might also need to sta
 
 # iOS builds from scratch
 
-## WIP
+## MacOS only
+
+- Install latest Xcode from AppStore or from [apple dev](https://developer.apple.com/xcode/resources/)
+
+- Install Xcode command line tools:
+
+```zsh
+sudo xcode-select --install
+sudo xcodebuild -license # accept Xcode licenses
+```
+
+- If you don't have hombrew installed get one [here](https://brew.sh/)
+
+- install git
+
+```zsh
+brew install git
+git version
+```
+
+Don't forget to configure [git user credentials](https://docs.github.com/en/get-started/getting-started-with-git/setting-your-username-in-git)
+
+- clone flutter from official repo
+
+Official [instructions](https://docs.flutter.dev/get-started/install/macos)
+
+```zsh
+git clone https://github.com/flutter/flutter.git $HOME/flutter
+```
+
+- make sure you've got flutter binary in your PATH (AE: `export PATH="$PATH:$HOME/flutter/bin"`)
+
+- set flutter to 2.8.1 version
+
+```zsh
+cd ~/flutter
+git fetch
+git checkout tags/2.8.1
+```
+
+- clone mobile repo
+
+```zsh
+git clone https://github.com/KomodoPlatform/AtomicDEX-mobile.git
+```
+
+- in terminal run flutter doctor
+
+```zsh
+flutter --version
+flutter doctor
+```
+
+- download required api library and extract libmm2.a into `AtomicDEX-mobile/ios` directory
+
+API library builds are available in AtomicDEX-API CI releases
+
+You will need to connect your iOS device to building machine to proceed with next steps
+
+- Clean cocoapods, generate fresh ones with flutter run
+
+```zsg
+rm -rf ios/Podfile ios/Pods/*
+# Make sure you have correct Podfile.lock file and have not removed it!
+git checkout ios/Podfile.lock
+flutter run  # should fail
+```
+
+- Setup team credentials in Xcode:
+
+Open `AtomicDEX-mobile/ios/Runner.xcworkspace` in Xcode
+
+Go Runner > Signing & Capabilities > Signing
+
+Make sure 'Automatically manage signing' checkbox is enabled
+
+Select your personal or dev team account, ensure Bundle ID is unique to you
+
+- Sign dependancies, resolve FLutter and Xcode conflicts
+
+In Xcode slect your device to be build target (On top of Xcode interface dropdown meny change selection from `Runner > Any iOS Device (arm64)` to `Runner > %user% iPhone `)
+
+Run the application (`Start the active scheme` button on top-left of Xcode interface), expect build to fail
+
+From errors you can access `DKPhotoGallery` and other unsigned dependanciess, select your certificate to sign them
+
+Now you should be able to build application for your device
+
+- Run the application from Xcode
+
+To install the build on the device you will need to keep your device unlocked and possibly accept developer as Trusted
+
+To do so on iPhone, go: `Settings > General > VPN & Device Management` and accept developer and application as Trusted
+
+- Run flutter release/debug/profile build instead of Xcode one:
+
+After signing dependancies, in Xcode go: `Runner > Build Settings > Deployment`, here make sure you have iOS 11 as iOS Deployment Target.
+
+You should be able to launch actual flutter build now on your device, dev/app should be still accepted as Trusted and actual devices unlocked during installation step
+
+```
+flutter run --release # --debug or --profile
+```
