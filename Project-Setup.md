@@ -149,7 +149,7 @@ cd Drive:\path\to\AtomicDEX-mobile
 flutter build apk  # include build params here, debug build is done by default
 ```
 
-Apks can be installed later with adb
+APKs can be installed later with adb
 
 - alternatively connect Android device to your PC via USB and start app directly on it:
 
@@ -161,9 +161,9 @@ flutter run
 
 ## MacOS
 
-- Install latest Xcode from AppStore or from [apple dev](https://developer.apple.com/xcode/resources/)
+- Install the latest Xcode from the Apple AppStore or from [Apple developer resources](https://developer.apple.com/xcode/resources/)
 
-- Install Xcode command line tools:
+- Install the Xcode command line tools:
 
 ```zsh
 sudo xcode-select --install
@@ -172,9 +172,9 @@ sudo xcodebuild -license # accept Xcode licenses
 
 - [Install Android Studio](https://developer.android.com/studio)
 
-- launch Android Studio, accept all licenses, proceed with standard components installation
+- Launch Android Studio, accept all licenses, proceed with standard components installation
 
-- If you don't have hombrew installed get one [here](https://brew.sh/)
+- Install hombrew from [here](https://brew.sh/)
 
 - install git
 
@@ -199,9 +199,9 @@ Official [instructions](https://docs.flutter.dev/get-started/install/macos)
 git clone https://github.com/flutter/flutter.git $HOME/flutter
 ```
 
-- make sure you've got flutter binary in your PATH (AE: `export PATH="$PATH:$HOME/flutter/bin"`)
+- Add the flutter binary to your PATH `export PATH="$PATH:$HOME/flutter/bin"`
 
-- set flutter to 2.8.1 version
+- Set flutter to 2.8.1 version
 
 ```zsh
 cd ~/flutter
@@ -209,17 +209,17 @@ git fetch
 git checkout tags/2.8.1
 ```
 
-- clone mobile repo
+- Clone the AtomicDEX mobile repository
 
 ```zsh
 git clone https://github.com/KomodoPlatform/AtomicDEX-mobile.git
 ```
 
-- open $HOME/AtomicDEX-mobile/android in Android Studio, allow Studio to download correct versions of gradle, java, sdks, etc
+- Open $HOME/AtomicDEX-mobile/android in Android Studio, allow Studio to download correct versions of gradle, java, sdks, etc
 
-- install Flutter and Dart plugins for Android Studio
+- Install Flutter and Dart plugins for Android Studio
 
-- in terminal run flutter doctor
+- In terminal, run `flutter doctor`
 
 ```zsh
 flutter --version
@@ -228,18 +228,16 @@ flutter doctor
 flutter doctor --android-licenses
 ```
 
-- create folders to place api library into:
+- Create folders for the AtomicDEX API library:
 
 ```zsh
 mkdir -p ~/AtomicDEX-mobile/android/app/src/main/cpp/libs/arm64-v8a
 mkdir -p ~/AtomicDEX-mobile/android/app/src/main/cpp/libs/armeabi-v7a
 ```
 
-- download required api libraries and extract libmm2.a into respective folders
+- [Download](https://github.com/KomodoPlatform/atomicDEX-API/releases) or [build](https://github.com/KomodoPlatform/atomicDEX-API/blob/mm2.1/docs/WASM_BUILD.md) the required API libraries and copy the `libmm2.a` files into their respective folders
 
-Builds are available in AtomicDEX-API CI releases
-
-- build application
+- Build AtomicDEX Mobile
 
 ```zsh
 cd ~/AtomicDEX-mobile
@@ -247,9 +245,9 @@ cd ~/AtomicDEX-mobile
 flutter build apk  # include build params here, debug build is done by default
 ```
 
-Apks can be installed later with adb
+APKs can be installed later with [ADB](https://developer.android.com/studio/command-line/adb)
 
-- alternatively connect Android device to your PC via USB and start app directly on it:
+- Alternatively connect Android device to your PC via USB and start app directly on it:
 
 ```zsh
 cd ~/AtomicDEX-mobile
@@ -259,34 +257,32 @@ flutter run  # include build params here
 
 ## Additional info and possible build issues:
 
-Check `flutter doctor` command, in most cases it will point you to the thing gone wrong and possible solutions.
-Trying to build application directly in Android Studio may also detect your issues and/or versions incompatibilities.
+Check `flutter doctor` command, in most cases it will detect issues and provide instructions for resolution.
+Building the application in Android Studio may also detect your issues and/or versions incompatibilities.
 
-- run app on device connected to PC via USB:
+- Run app on device connected to PC via USB:
 
 ```
-flutter run # --release/--prodile, --debug is default if no build type flag is passed
+flutter run # --release/--prodile, (--debug is default if no build type flag is passed)
 ```
 
-- confirm device is connected and recognised by the system
+- Confirm device is connected and recognised by the system. If you don't see your device, try a different cable or USB port.
 
 ```
 flutter devices
 ```
 
-- if error: `adb server version (41) doesn't match this client (39); killing...`
+- If you see the error: `adb server version (41) doesn't match this client (39); killing...` make sure android studio is not running, and start `adb` from the command line.
 
-Make sure android studio is not running, and start `adb` from CLI
-
-- install APK over wifi
+- Install APK over wifi
 
 ```
-adb tcpip 5555                # Restarts in TCP mode port: 5555
+adb tcpip 5555                      # Restarts in TCP mode port: 5555
 adb connect 192.168.0.108:5555      # Connects adb to phone
 adb install -r ./build/app/outputs/flutter-apk/app-release.apk
 ```
 
-- make sure you have Android cli tools on PATH and available from terminal
+- Make sure you have Android CLI tools on PATH and available from terminal
 
 For example, try to run android debug bridge
 
@@ -294,7 +290,7 @@ For example, try to run android debug bridge
 adb device
 ```
 
-If you don't want to manage SDK/cli tools manually, in Android Stuido go `Settings -> Apperance & Behaviour -> System Settings -> Android SDK -> SDK Tools` and make sure command line tools (latest) are installed, you will need to reload Studio after and possibly reboot on Windows
+If you don't want to manage SDK/cli tools manually, in Android Stuido go `Settings -> Apperance & Behaviour -> System Settings -> Android SDK -> SDK Tools` and make sure command line tools (latest) are installed, you will need to reload Studio after and possibly reboot
 
 - your system may not recognize java installed with Android Studio, in this case you will need to install one manually, version 9+
 
@@ -399,15 +395,15 @@ Make sure 'Automatically manage signing' checkbox is enabled
 
 Select your personal or dev team account, ensure Bundle ID is unique to you
 
-- Sign dependancies, resolve FLutter and Xcode conflicts
+- Sign dependencies, and resolve FLutter or Xcode conflicts
 
-In Xcode slect your device to be build target (On top of Xcode interface dropdown meny change selection from `Runner > Any iOS Device (arm64)` to `Runner > %user% iPhone `)
+In Xcode select your device to be the build target (At the top of the Xcode interface dropdown menu, change selection from `Runner > Any iOS Device (arm64)` to `Runner > %user% iPhone `)
 
-Run the application (`Start the active scheme` button on top-left of Xcode interface), expect build to fail
+Run the application (`Start the active scheme` button on top-left of Xcode interface), expect build to fail.
 
-From errors you can access `DKPhotoGallery` and other unsigned dependanciess, select your certificate to sign them
+From errors you can access `DKPhotoGallery` and other unsigned dependencies, select your certificate to sign them
 
-Now you should be able to build application for your device
+You should now be able to build AtomicDEX mobile for your device
 
 - Run the application from Xcode
 
@@ -417,9 +413,9 @@ To do so on iPhone, go: `Settings > General > VPN & Device Management` and accep
 
 - Run flutter release/debug/profile build instead of Xcode one:
 
-After signing dependancies, in Xcode go: `Runner > Build Settings > Deployment`, here make sure you have iOS 11 as iOS Deployment Target.
+After signing dependencies, in Xcode go: `Runner > Build Settings > Deployment`, here make sure you have iOS 11 as iOS Deployment Target.
 
-You should be able to launch actual flutter build now on your device, dev/app should be still accepted as Trusted and actual devices unlocked during installation step
+You should be able to launch the flutter build now on your device. Dev/app should be still accepted as Trusted and the device kept unlocked during installation.
 
 ```
 flutter run --release # --debug or --profile
