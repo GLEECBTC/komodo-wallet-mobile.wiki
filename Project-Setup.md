@@ -1,5 +1,29 @@
 # Android builds from scratch
 
+
+## Build with docker
+
+To build from a container without installing Flutter on an x86_64 machine (Linux or Windows) with Docker or Podman installed, you can use the provided Dockerfile.
+
+```bash
+sh .docker/build_apk_release.sh
+```
+
+You can also manually build using docker with the following commands:
+
+```bash
+docker build -f .docker/android-sdk.dockerfile . -t komodo/android-sdk:34
+docker build -f .docker/android-apk-build.dockerfile . -t komodo/komodo-wallet-mobile
+docker run --rm -v ./build:/app/build komodo/komodo-wallet-mobile:latest
+```
+
+The build output should be in the following directory: `build/app/outputs/flutter-apk/app-release.apk`
+
+NOTE: There are known issues with building this repository using docker on ARM-based systems (e.g. M-series Macs, Raspberry Pi):
+ - linux/amd64: [Dart VM emulation on M1 Mac fails](https://github.com/dart-lang/sdk/issues/48420)
+ - linux/arm64: fails due to dependencies limiting the versions of the dart sdk, android gradle plugin, and gradle build tools. See the [Gradle Compatibility Matrix](https://docs.gradle.org/current/userguide/compatibility.html)
+
+
 ## Linux (Ubuntu)
 
 - [Install Android Studio](https://developer.android.com/studio)
